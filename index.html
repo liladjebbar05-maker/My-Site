@@ -20,7 +20,6 @@
       overflow-x: hidden;
     }
 
-    /* Bouton ☰ en haut à gauche */
     .menu-btn {
       position: fixed;
       top: 20px;
@@ -44,7 +43,6 @@
 
     .menu-btn:hover { transform: scale(1.05); }
 
-    /* Fond sombre quand le menu est ouvert */
     .overlay {
       position: fixed;
       inset: 0;
@@ -60,7 +58,6 @@
       pointer-events: auto;
     }
 
-    /* Menu coulissant */
     .sidebar {
       position: fixed;
       top: 0;
@@ -118,7 +115,6 @@
       color: #111;
     }
 
-    /* Carte de contenu */
     .panel-wrap {
       min-height: 100vh;
       padding: 82px 20px 32px;
@@ -133,7 +129,7 @@
 
     .panel {
       width: 100%;
-      max-width: 640px;
+      max-width: 840px;
       background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(12px);
       border-radius: 20px;
@@ -160,6 +156,14 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .calendar-frame {
+      width: 100%;
+      height: 600px;
+      border: 0;
+      border-radius: 14px;
+      background: #fff;
     }
 
     .add-row {
@@ -259,11 +263,23 @@
         <h1 id="panelTitle">my album</h1>
         <button class="home-btn" id="backHome" type="button">Accueil</button>
       </div>
-      <form class="add-row" id="addForm">
-        <input type="text" id="newItem" placeholder="Ajouter un élément..." required />
-        <button type="submit">Ajouter</button>
-      </form>
-      <ul class="checklist" id="checklist"></ul>
+
+      <div id="calendarBox" style="display:none;">
+        <iframe
+          class="calendar-frame"
+          src="https://calendar.google.com/calendar/embed?src=lila.djebbar.05%40gmail.com&ctz=Europe%2FParis"
+          scrolling="no"
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <div id="listBox">
+        <form class="add-row" id="addForm">
+          <input type="text" id="newItem" placeholder="Ajouter un élément..." required />
+          <button type="submit">Ajouter</button>
+        </form>
+        <ul class="checklist" id="checklist"></ul>
+      </div>
     </section>
   </main>
 
@@ -304,6 +320,8 @@
     const overlay = document.getElementById("overlay");
     const panelWrap = document.getElementById("panelWrap");
     const panelTitle = document.getElementById("panelTitle");
+    const calendarBox = document.getElementById("calendarBox");
+    const listBox = document.getElementById("listBox");
     const checklist = document.getElementById("checklist");
     const addForm = document.getElementById("addForm");
     const newItem = document.getElementById("newItem");
@@ -331,6 +349,15 @@
 
       panelWrap.classList.add("visible");
       panelTitle.textContent = currentSection;
+
+      if (currentSection === "my timetable") {
+        calendarBox.style.display = "block";
+        listBox.style.display = "none";
+        return;
+      }
+
+      calendarBox.style.display = "none";
+      listBox.style.display = "block";
       checklist.innerHTML = "";
 
       const items = state[currentSection] || [];
@@ -397,3 +424,4 @@
   </script>
 </body>
 </html>
+
