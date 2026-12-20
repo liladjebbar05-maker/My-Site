@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stray Kids</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f6f4f2;
+      background-image: url("fond.jpg");
+      background-repeat: repeat;
+      background-position: top left;
+      color: #18181b;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      min-height: 100vh;
+    }
+    body.bg-fallback {
+      background-image:
+        repeating-linear-gradient(0deg, rgba(167,190,158,0.28) 0 18px, transparent 18px 46px),
+        repeating-linear-gradient(90deg, rgba(232,188,198,0.34) 0 18px, transparent 18px 46px);
+    }
+
+    .topbar {
+      width: min(1220px, 100%);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(6px);
+      padding: 10px 16px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+    .controls-left { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .back-link {
+      text-decoration: none;
+      padding: 7px 12px;
+      border: 1px solid #d4d4d8;
+      border-radius: 10px;
+      background: #fff;
+      color: #18181b;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .back-link:hover { background: #f4f4f5; }
+    .brand { font-size: 15px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; margin-right: 4px; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filters button {
+      padding: 8px 14px;
+      border: 1px solid #d4d4d8;
+      border-radius: 999px;
+      background: #fff;
+      color: #27272a;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filters button.active {
+      background: #18181b;
+      color: #fff;
+      border-color: #18181b;
+    }
+    .hint { font-size: 13px; color: #52525b; font-weight: 600; }
+
+    .bookcase {
+      width: min(1220px, 100%);
+      background: #ffffff;
+      border: 14px solid #ffffff;
+      outline: 2px solid #e4e4e7;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      align-content: flex-start;
+      gap: 12px;
+    }
+
+    .compart {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding: 14px 14px 8px 12px;
+      background: linear-gradient(180deg, #eceef1 0%, #f8f9fa 72%, #ffffff 100%);
+      border-left: 8px solid #ffffff;
+      border-right: 8px solid #ffffff;
+      border-radius: 6px;
+      border-bottom: 10px solid #f4f4f5;
+      box-shadow: inset 0 8px 14px rgba(0,0,0,0.08), 0 0 0 1px #e4e4e7;
+    }
+
+    .stack-btn {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      flex: 0 0 auto;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      margin-right: 6px;
+    }
+    .stack-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      background-color: var(--accent);
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .stack-layer.back-2 { transform: translate(8px, -6px); opacity: 0.55; z-index: 1; }
+    .stack-layer.back-1 { transform: translate(4px, -3px); opacity: 0.82; z-index: 2; }
+    .stack-layer.front {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #fff;
+      padding: 3px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+      z-index: 3;
+    }
+    .stack-btn:hover .stack-layer.front { transform: translateY(-4px) scale(1.05); }
+    .stack-btn.missing .stack-layer { filter: grayscale(1) opacity(0.45); }
+    .stack-count {
+      position: absolute;
+      right: -4px;
+      bottom: -4px;
+      z-index: 4;
+      background: #18181b;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+      border: 1px solid #fff;
+    }
+
+    .modal {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.62);
+      backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; z-index: 20;
+    }
+    .modal.open { display: flex; }
+    .card-box {
+      background: #fff; color: #18181b;
+      border-radius: 22px; padding: 24px;
+      width: min(430px, 100%); text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    .stage {
+      height: 230px; display: flex; align-items: center; justify-content: center;
+      perspective: 950px; margin: 12px 0;
+    }
+    .box3d {
+      position: relative; width: 156px; height: 156px;
+      transform-style: preserve-3d; cursor: grab;
+    }
+    .box3d:active { cursor: grabbing; }
+    .face {
+      position: absolute; inset: 0; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 10px; font-weight: 800; color: #fff;
+      backface-visibility: hidden;
+      background-size: cover; background-position: center;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.28);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.75);
+    }
+    .face.front  { background-color: var(--accent); transform: translateZ(26px); }
+    .face.back   { background-color: color-mix(in srgb, var(--accent) 72%, #000); transform: rotateY(180deg) translateZ(26px); }
+    .face.right  { width: 52px; left: 52px; background-color: color-mix(in srgb, var(--accent) 82%, #000); transform: rotateY(90deg) translateZ(78px); }
+    .face.left   { width: 52px; left: 52px; background-color: color-mix(in srgb, var(--accent) 86%, #fff); transform: rotateY(-90deg) translateZ(78px); }
+    .face.top    { height: 52px; top: 52px; background-color: color-mix(in srgb, var(--accent) 90%, #fff); transform: rotateX(90deg) translateZ(78px); }
+    .face.bottom { height: 52px; top: 52px; background-color: color-mix(in srgb, var(--accent) 60%, #000); transform: rotateX(-90deg) translateZ(78px); }
+    .box3d.missing .face { filter: grayscale(1) opacity(0.55); }
+
+    .version-bar {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; margin-bottom: 12px; font-size: 13px; font-weight: 600;
+    }
+    .version-bar button {
+      padding: 5px 10px; border: 1px solid #d4d4d8;
+      border-radius: 8px; background: #f4f4f5; cursor: pointer;
+    }
+    .actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .actions button {
+      padding: 9px 13px; border: 1px solid #d4d4d8; border-radius: 12px;
+      background: #fff; color: #18181b; font-weight: 600; cursor: pointer;
+    }
+    .actions .primary { background: #18181b; color: #fff; border-color: #18181b; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="controls-left">
+      <a class="back-link" href="./index.html">← Accueil</a>
+      <span class="brand">Stray Kids</span>
+      <div class="filters">
+        <button data-filter="all" class="active">Tous</button>
+        <button data-filter="owned">Possédés</button>
+        <button data-filter="missing">Pas encore</button>
+      </div>
+    </div>
+    <div class="hint" id="stats">Chargement...</div>
+  </div>
+
+  <div class="bookcase" id="bookcase"></div>
+
+  <div class="modal" id="modal">
+    <div class="card-box">
+      <h2 id="modalTitle"></h2>
+      <p id="modalStatus" style="font-size:13px;color:#71717a;margin-top:4px;"></p>
+
+      <div class="version-bar">
+        <button id="prevVer" type="button">◀</button>
+        <span id="verLabel">Version 1 / 1</span>
+        <button id="nextVer" type="button">▶</button>
+      </div>
+
+      <div class="stage">
+        <div class="box3d" id="box3d">
+          <div class="face front" id="faceFront"></div>
+          <div class="face back" id="faceBack">DOS</div>
+          <div class="face right" id="faceSpine"></div>
+          <div class="face left"></div>
+          <div class="face top">HAUT</div>
+          <div class="face bottom">BAS</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="toggleOwned" class="primary" type="button">Cocher possédé</button>
+        <button id="resetAngle" type="button">Recentrer</button>
+        <button id="closeModal" type="button">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ERA_ORDER = [
+      "Mixtape", "I am NOT", "I am WHO", "I am YOU",
+      "MIROH", "YELLOW WOOD", "SKZ2020", "LEVANTER", "TOP",
+      "GO生", "IN生", "ALL IN", "NOEASY", "SCARS",
+      "Christmas EveL", "ODDINARY", "CIRCUS", "MAXIDENT", "THE SOUND",
+      "5-STAR", "SOCIAL PATH", "ROCK-STAR", "ATE", "GIANT",
+      "HOP", "HOLLOW", "KARMA", "DO IT", "THIS&THAT", "SUIATSU"
+    ];
+
+    const albums = [
+      { id: "mixtape", album: "Mixtape", title: "Mixtape", color: "#3f3f46", owned: true, front: "covers/mixtape-front.jpg", back: "covers/mixtape-back.jpg" },
+      { id: "i-am-not-iam", album: "I am NOT", title: "I am NOT — I AM", color: "#0f172a", owned: true, front: "covers/i-am-not-iam-front.jpg", back: "covers/i-am-not-iam-back.jpg" },
+      { id: "i-am-not-not", album: "I am NOT", title: "I am NOT — NOT", color: "#1e293b", owned: true, front: "covers/i-am-not-not-front.jpg", back: "covers/i-am-not-not-back.jpg" },
+      { id: "i-am-who-iam", album: "I am WHO", title: "I am WHO — I AM", color: "#84cc16", owned: false, front: "covers/i-am-who-iam-front.jpg", back: "covers/i-am-who-iam-back.jpg" },
+      { id: "i-am-who-who", album: "I am WHO", title: "I am WHO — WHO", color: "#ca8a04", owned: true, front: "covers/i-am-who-who-front.jpg", back: "covers/i-am-who-who-back.jpg" },
+      { id: "i-am-you-iam", album: "I am YOU", title: "I am YOU — I AM", color: "#0284c7", owned: false, front: "covers/i-am-you-iam-front.jpg", back: "covers/i-am-you-iam-back.jpg" },
+      { id: "i-am-you-you", album: "I am YOU", title: "I am YOU — YOU", color: "#1d4ed8", owned: true, front: "covers/i-am-you-you-front.jpg", back: "covers/i-am-you-you-back.jpg" },
+      { id: "miroh-limited", album: "MIROH", title: "MIROH — Limited", color: "#dc2626", owned: true, front: "covers/miroh-limited-front.jpg", back: "covers/miroh-limited-back.jpg" },
+      { id: "miroh-cle1", album: "MIROH", title: "MIROH — Clé 1", color: "#b91c1c", owned: true, front: "covers/miroh-cle1-front.jpg", back: "covers/miroh-cle1-back.jpg" },
+      { id: "miroh", album: "MIROH", title: "MIROH — Standard", color: "#991b1b", owned: true, front: "covers/miroh-front.jpg", back: "covers/miroh-back.jpg" },
+      { id: "yellow-wood-limited", album: "YELLOW WOOD", title: "YELLOW WOOD — Limited", color: "#
