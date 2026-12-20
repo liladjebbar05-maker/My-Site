@@ -9,15 +9,38 @@
 
     html, body {
       width: 100%;
-      height: 100%;
+      min-height: 100%;
       font-family: system-ui, -apple-system, sans-serif;
       background-color: #faf8f5;
-      background-image: url("./hero.jpeg");
+      background-image: url("./mysite1.gif");
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
+      background-attachment: fixed;
       overflow-x: hidden;
     }
+
+    /* Titre My / Site sur la page d'accueil */
+    .hero-title {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      z-index: 10;
+      padding: 24px;
+      color: #ffffff;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      font-size: clamp(56px, 14vw, 128px);
+    }
+
+    .hero-title.hidden { display: none; }
 
     /* Bouton ☰ en haut à gauche */
     .menu-btn {
@@ -29,21 +52,19 @@
       height: 44px;
       border: none;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       font-size: 22px;
       color: #222;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
       transition: transform 0.15s ease;
     }
 
-    .menu-btn:hover {
-      transform: scale(1.05);
-    }
+    .menu-btn:hover { transform: scale(1.05); }
 
     /* Fond sombre quand le menu est ouvert */
     .overlay {
@@ -61,42 +82,38 @@
       pointer-events: auto;
     }
 
-    /* Menu coulissant sur le côté */
+    /* Menu coulissant */
     .sidebar {
       position: fixed;
       top: 0;
       left: 0;
-      width: 260px;
+      width: 270px;
       height: 100%;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(12px);
       z-index: 200;
       padding: 24px 20px;
-      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
       transform: translateX(-100%);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 6px;
+      overflow-y: auto;
     }
 
-    .sidebar.active {
-      transform: translateX(0);
-    }
+    .sidebar.active { transform: translateX(0); }
 
     .sidebar-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       padding-bottom: 12px;
       border-bottom: 1px solid #e5e5e5;
     }
 
-    .sidebar-header h2 {
-      font-size: 18px;
-      color: #222;
-    }
+    .sidebar-header h2 { font-size: 18px; color: #222; }
 
     .close-btn {
       border: none;
@@ -107,56 +124,309 @@
       line-height: 1;
     }
 
-    .sidebar a {
-      text-decoration: none;
+    .nav-btn {
+      border: none;
+      background: transparent;
+      text-align: left;
       color: #333;
       font-size: 15px;
       font-weight: 500;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 10px;
+      cursor: pointer;
       transition: background 0.15s ease;
     }
 
-    .sidebar a:hover {
+    .nav-btn:hover, .nav-btn.active {
       background: #f0eee9;
+      color: #111;
     }
+
+    /* Carte de contenu */
+    .panel-wrap {
+      min-height: 100vh;
+      padding: 82px 20px 32px;
+      display: none;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+      z-index: 20;
+    }
+
+    .panel-wrap.visible { display: flex; }
+
+    .panel {
+      width: 100%;
+      max-width: 640px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel h1 { font-size: 22px; color: #222; }
+
+    .home-btn {
+      border: 1px solid #d5d2cc;
+      background: #fff;
+      color: #222;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .add-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #d5d2cc;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .add-row button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #222;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f7f5f0;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+      font-size: 15px;
+      color: #222;
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #222;
+      cursor: pointer;
+    }
+
+    .checklist li.done label {
+      text-decoration: line-through;
+      color: #888;
+    }
+
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: #888;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .del-btn:hover { color: #c62828; }
   </style>
 </head>
 <body>
 
-  <!-- Bouton pour ouvrir le menu -->
-  <button class="menu-btn" id="openMenu" aria-label="Ouvrir le menu">☰</button>
+  <div class="hero-title" id="heroTitle">
+    <span>My</span>
+    <span>Site</span>
+  </div>
 
-  <!-- Fond assombri -->
+  <button class="menu-btn" id="openMenu" aria-label="Ouvrir le menu">☰</button>
   <div class="overlay" id="overlay"></div>
 
-  <!-- Panneau coulissant -->
   <nav class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <h2>My Site</h2>
       <button class="close-btn" id="closeMenu" aria-label="Fermer le menu">&times;</button>
     </div>
-    <a href="#accueil">Accueil</a>
-    <a href="#envies">Mes envies</a>
-    <a href="#achats">Mes achats</a>
-    <a href="#idees">Idées</a>
+    <button class="nav-btn" data-section="home">accueil</button>
+    <button class="nav-btn" data-section="my album">my album</button>
+    <button class="nav-btn" data-section="my manga">my manga</button>
+    <button class="nav-btn" data-section="my pc">my pc</button>
+    <button class="nav-btn" data-section="my wishlist">my wishlist</button>
+    <button class="nav-btn" data-section="my timetable">my timetable</button>
+    <button class="nav-btn" data-section="my vision board">my vision board</button>
+    <button class="nav-btn" data-section="places to visit">places to visit</button>
+    <button class="nav-btn" data-section="to do list">to do list</button>
   </nav>
 
-  <script>
-    const openBtn = document.getElementById("openMenu");
-    const closeBtn = document.getElementById("closeMenu");
-    const sidebar = document.getElementById("sidebar");
-    const overlay = document.getElementById("overlay");
+  <main class="panel-wrap" id="panelWrap">
+    <section class="panel" id="panel">
+      <div class="panel-top">
+        <h1 id="panelTitle">my album</h1>
+        <button class="home-btn" id="backHome" type="button">Accueil</button>
+      </div>
+      <form class="add-row" id="addForm">
+        <input type="text" id="newItem" placeholder="Ajouter un élément..." required />
+        <button type="submit">Ajouter</button>
+      </form>
+      <ul class="checklist" id="checklist"></ul>
+    </section>
+  </main>
 
-    function toggleMenu() {
-      sidebar.classList.toggle("active");
-      overlay.classList.toggle("active");
+  <script>
+    const STORAGE_KEY = "mySiteLists_v2";
+    const sections = [
+      "my album",
+      "my manga",
+      "my pc",
+      "my wishlist",
+      "my timetable",
+      "my vision board",
+      "places to visit",
+      "to do list"
+    ];
+
+    const defaultData = Object.fromEntries(sections.map(s => [s, []]));
+    let state = loadState();
+    let currentSection = "home";
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return saved ? { ...defaultData, ...saved } : structuredClone(defaultData);
+      } catch {
+        return structuredClone(defaultData);
+      }
     }
 
-    openBtn.addEventListener("click", toggleMenu);
-    closeBtn.addEventListener("click", toggleMenu);
-    overlay.addEventListener("click", toggleMenu);
-  </script>
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
 
+    const openBtn = document.getElementById("openMenu");
+    const closeBtn = document.getElementById("closeMenu");
+    const backHome = document.getElementById("backHome");
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const heroTitle = document.getElementById("heroTitle");
+    const panelWrap = document.getElementById("panelWrap");
+    const panelTitle = document.getElementById("panelTitle");
+    const checklist = document.getElementById("checklist");
+    const addForm = document.getElementById("addForm");
+    const newItem = document.getElementById("newItem");
+    const navButtons = document.querySelectorAll(".nav-btn");
+
+    function openMenu() {
+      sidebar.classList.add("active");
+      overlay.classList.add("active");
+    }
+
+    function closeMenu() {
+      sidebar.classList.remove("active");
+      overlay.classList.remove("active");
+    }
+
+    function render() {
+      navButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.section === currentSection);
+      });
+
+      if (currentSection === "home") {
+        heroTitle.classList.remove("hidden");
+        panelWrap.classList.remove("visible");
+        return;
+      }
+
+      heroTitle.classList.add("hidden");
+      panelWrap.classList.add("visible");
+      panelTitle.textContent = currentSection;
+      checklist.innerHTML = "";
+
+      const items = state[currentSection] || [];
+      items.forEach((item, index) => {
+        const li = document.createElement("li");
+        if (item.done) li.classList.add("done");
+
+        const label = document.createElement("label");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = item.done;
+        cb.addEventListener("change", () => {
+          state[currentSection][index].done = cb.checked;
+          saveState();
+          render();
+        });
+
+        const span = document.createElement("span");
+        span.textContent = item.text;
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "del-btn";
+        del.textContent = "✕";
+        del.addEventListener("click", () => {
+          state[currentSection].splice(index, 1);
+          saveState();
+          render();
+        });
+
+        label.append(cb, span);
+        li.append(label, del);
+        checklist.appendChild(li);
+      });
+    }
+
+    openBtn.addEventListener("click", openMenu);
+    closeBtn.addEventListener("click", closeMenu);
+    overlay.addEventListener("click", closeMenu);
+    backHome.addEventListener("click", () => {
+      currentSection = "home";
+      render();
+    });
+
+    navButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentSection = btn.dataset.section;
+        render();
+        closeMenu();
+      });
+    });
+
+    addForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = newItem.value.trim();
+      if (!text || currentSection === "home") return;
+      state[currentSection].push({ text, done: false });
+      saveState();
+      newItem.value = "";
+      render();
+    });
+
+    render();
+  </script>
 </body>
 </html>
