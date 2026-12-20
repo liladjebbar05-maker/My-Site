@@ -3,19 +3,160 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Side</title>
+  <title>My Site</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     html, body {
       width: 100%;
       height: 100%;
+      font-family: system-ui, -apple-system, sans-serif;
       background-color: #faf8f5;
       background-image: url("./hero.jpeg");
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
+      overflow-x: hidden;
+    }
+
+    /* Bouton ☰ en haut à gauche */
+    .menu-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 100;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      font-size: 22px;
+      color: #222;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+
+    .menu-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Fond sombre quand le menu est ouvert */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 150;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Menu coulissant sur le côté */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 260px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      z-index: 200;
+      padding: 24px 20px;
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar.active {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .sidebar-header h2 {
+      font-size: 18px;
+      color: #222;
+    }
+
+    .close-btn {
+      border: none;
+      background: none;
+      font-size: 26px;
+      color: #555;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: #333;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 12px 14px;
+      border-radius: 10px;
+      transition: background 0.15s ease;
+    }
+
+    .sidebar a:hover {
+      background: #f0eee9;
     }
   </style>
 </head>
-<body></body>
+<body>
+
+  <!-- Bouton pour ouvrir le menu -->
+  <button class="menu-btn" id="openMenu" aria-label="Ouvrir le menu">☰</button>
+
+  <!-- Fond assombri -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Panneau coulissant -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2>My Site</h2>
+      <button class="close-btn" id="closeMenu" aria-label="Fermer le menu">&times;</button>
+    </div>
+    <a href="#accueil">Accueil</a>
+    <a href="#envies">Mes envies</a>
+    <a href="#achats">Mes achats</a>
+    <a href="#idees">Idées</a>
+  </nav>
+
+  <script>
+    const openBtn = document.getElementById("openMenu");
+    const closeBtn = document.getElementById("closeMenu");
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+
+    function toggleMenu() {
+      sidebar.classList.toggle("active");
+      overlay.classList.toggle("active");
+    }
+
+    openBtn.addEventListener("click", toggleMenu);
+    closeBtn.addEventListener("click", toggleMenu);
+    overlay.addEventListener("click", toggleMenu);
+  </script>
+
+</body>
 </html>
