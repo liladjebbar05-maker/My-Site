@@ -408,12 +408,21 @@
       el.style.backgroundImage = "none";
       el.textContent = fallbackText;
       if (!url) return;
-      const probe = new Image();
-      probe.onload = () => {
-        el.style.backgroundImage = `url("${url}")`;
-        el.textContent = "";
-      };
-      probe.src = url;
+
+      const candidates = url.startsWith("covers/")
+        ? [url, url.replace(/^covers\//, "")]
+        : [`covers/${url}`, url];
+
+      (function tryNext(i) {
+        if (i >= candidates.length) return;
+        const probe = new Image();
+        probe.onload = () => {
+          el.style.backgroundImage = `url("${candidates[i]}")`;
+          el.textContent = "";
+        };
+        probe.onerror = () => tryNext(i + 1);
+        probe.src = candidates[i];
+      })(0);
     }
 
     function makeStackButton(stackObj) {
