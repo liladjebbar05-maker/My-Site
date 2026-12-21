@@ -165,41 +165,25 @@
     }
     .stage {
       height: 230px; display: flex; align-items: center; justify-content: center;
-      perspective: 950px; margin: 12px 0;
+      margin: 12px 0;
     }
-    .flip-card {
-      position: relative;
-      width: 176px;
-      height: 176px;
-      transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      cursor: pointer;
-    }
-    .flip-card.flipped {
-      transform: rotateY(180deg);
-    }
-    .card-face {
-      position: absolute;
-      inset: 0;
+    .cover-preview {
+      width: 190px;
+      height: 190px;
       border-radius: 14px;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      font-weight: 800;
-      color: #fff;
       background-color: var(--accent);
       background-size: cover;
       background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      font-weight: 800;
+      color: #fff;
       box-shadow: 0 12px 26px rgba(0,0,0,0.22), inset 0 0 0 1px rgba(255,255,255,0.35);
       text-shadow: 0 1px 5px rgba(0,0,0,0.8);
     }
-    .card-face.back {
-      transform: rotateY(180deg);
-    }
-    .flip-card.missing .card-face { filter: grayscale(1) opacity(0.55); }
+    .cover-preview.missing { filter: grayscale(1) opacity(0.55); }
 
     .version-bar {
       display: flex; align-items: center; justify-content: center;
@@ -245,14 +229,10 @@
       </div>
 
       <div class="stage">
-        <div class="flip-card" id="flipCard" title="Clique pour retourner">
-          <div class="card-face front" id="faceFront"></div>
-          <div class="card-face back" id="faceBack">DOS</div>
-        </div>
+        <div class="cover-preview" id="coverPreview"></div>
       </div>
 
       <div class="actions">
-        <button id="flipBtn" type="button">Retourner</button>
         <button id="toggleOwned" class="primary" type="button">Cocher possédé</button>
         <button id="closeModal" type="button">Fermer</button>
       </div>
@@ -270,128 +250,128 @@
     ];
 
     const albums = [
-      { id: "mixtape", album: "Mixtape", title: "Mixtape", color: "#3f3f46", owned: true, front: "covers/mixtape-front.jpg", back: "covers/mixtape-back.jpg" },
-      { id: "i-am-not-iam", album: "I am NOT", title: "I am NOT — I AM", color: "#0f172a", owned: true, front: "covers/i-am-not-iam-front.jpg", back: "covers/i-am-not-iam-back.jpg" },
-      { id: "i-am-not-not", album: "I am NOT", title: "I am NOT — NOT", color: "#1e293b", owned: true, front: "covers/i-am-not-not-front.jpg", back: "covers/i-am-not-not-back.jpg" },
-      { id: "i-am-who-iam", album: "I am WHO", title: "I am WHO — I AM", color: "#84cc16", owned: false, front: "covers/i-am-who-iam-front.jpg", back: "covers/i-am-who-iam-back.jpg" },
-      { id: "i-am-who-who", album: "I am WHO", title: "I am WHO — WHO", color: "#ca8a04", owned: true, front: "covers/i-am-who-who-front.jpg", back: "covers/i-am-who-who-back.jpg" },
-      { id: "i-am-you-iam", album: "I am YOU", title: "I am YOU — I AM", color: "#0284c7", owned: false, front: "covers/i-am-you-iam-front.jpg", back: "covers/i-am-you-iam-back.jpg" },
-      { id: "i-am-you-you", album: "I am YOU", title: "I am YOU — YOU", color: "#1d4ed8", owned: true, front: "covers/i-am-you-you-front.jpg", back: "covers/i-am-you-you-back.jpg" },
-      { id: "miroh-limited", album: "MIROH", title: "MIROH — Limited", color: "#dc2626", owned: true, front: "covers/miroh-limited-front.jpg", back: "covers/miroh-limited-back.jpg" },
-      { id: "miroh-cle1", album: "MIROH", title: "MIROH — Clé 1", color: "#b91c1c", owned: true, front: "covers/miroh-cle1-front.jpg", back: "covers/miroh-cle1-back.jpg" },
-      { id: "miroh", album: "MIROH", title: "MIROH — Standard", color: "#991b1b", owned: true, front: "covers/miroh-front.jpg", back: "covers/miroh-back.jpg" },
-      { id: "yellow-wood-limited", album: "YELLOW WOOD", title: "YELLOW WOOD — Limited", color: "#eab308", owned: false, front: "covers/yellow-wood-limited-front.jpg", back: "covers/yellow-wood-limited-back.jpg" },
-      { id: "yellow-wood-cle2", album: "YELLOW WOOD", title: "YELLOW WOOD — Clé 2", color: "#ca8a04", owned: false, front: "covers/yellow-wood-cle2-front.jpg", back: "covers/yellow-wood-cle2-back.jpg" },
-      { id: "yellow-wood", album: "YELLOW WOOD", title: "YELLOW WOOD — Standard", color: "#a16207", owned: true, front: "covers/yellow-wood-front.jpg", back: "covers/yellow-wood-back.jpg" },
-      { id: "jp-skz2020-lim", album: "SKZ2020", title: "SKZ2020 — Limited", color: "#1e3a8a", owned: false, front: "covers/jp-skz2020-limited-front.jpg", back: "covers/jp-skz2020-limited-back.jpg" },
-      { id: "jp-skz2020-pressing", album: "SKZ2020", title: "SKZ2020 — Limited Pressing", color: "#1d4ed8", owned: false, front: "covers/jp-skz2020-limited-pressing-front.jpg", back: "covers/jp-skz2020-limited-pressing-back.jpg" },
-      { id: "jp-skz2020-reg", album: "SKZ2020", title: "SKZ2020 — Regular", color: "#2563eb", owned: false, front: "covers/jp-skz2020-regular-front.jpg", back: "covers/jp-skz2020-regular-back.jpg" },
-      { id: "jp-skz2020-cassette", album: "SKZ2020", title: "SKZ2020 — Cassette Tape", color: "#f59e0b", owned: false, front: "covers/jp-skz2020-cassette-tape-front.jpg", back: "covers/jp-skz2020-cassette-tape-back.jpg" },
-      { id: "levanter-limited", album: "LEVANTER", title: "LEVANTER — Limited", color: "#2563eb", owned: true, front: "covers/levanter-limited-front.jpg", back: "covers/levanter-limited-back.jpg" },
-      { id: "levanter-cle", album: "LEVANTER", title: "LEVANTER — Clé", color: "#1d4ed8", owned: false, front: "covers/levanter-cle-front.jpg", back: "covers/levanter-cle-back.jpg" },
-      { id: "levanter", album: "LEVANTER", title: "LEVANTER — Standard", color: "#3b82f6", owned: true, front: "covers/levanter-front.jpg", back: "covers/levanter-back.jpg" },
-      { id: "jp-top-lim-a", album: "TOP", title: "TOP — Limited A", color: "#0f172a", owned: false, front: "covers/jp-top-limited-a-front.jpg", back: "covers/jp-top-limited-a-back.jpg" },
-      { id: "jp-top-lim-b", album: "TOP", title: "TOP — Limited B", color: "#1e293b", owned: false, front: "covers/jp-top-limited-b-front.jpg", back: "covers/jp-top-limited-b-back.jpg" },
-      { id: "jp-top-pressing", album: "TOP", title: "TOP — Limited Pressing", color: "#334155", owned: false, front: "covers/jp-top-limited-pressing-front.jpg", back: "covers/jp-top-limited-pressing-back.jpg" },
-      { id: "jp-top-reg", album: "TOP", title: "TOP — Regular", color: "#475569", owned: false, front: "covers/jp-top-regular-front.jpg", back: "covers/jp-top-regular-back.jpg" },
-      { id: "jp-top-cassette", album: "TOP", title: "TOP — Cassette Tape", color: "#64748b", owned: false, front: "covers/jp-top-cassette-tape-front.jpg", back: "covers/jp-top-cassette-tape-back.jpg" },
-      { id: "go-live-limited", album: "GO生", title: "GO生 — Limited", color: "#18181b", owned: false, front: "covers/go-live-limited-front.jpg", back: "covers/go-live-limited-back.jpg" },
-      { id: "go-live-a", album: "GO生", title: "GO生 — A Type", color: "#52525b", owned: true, front: "covers/go-live-a-front.jpg", back: "covers/go-live-a-back.jpg" },
-      { id: "go-live-b", album: "GO生", title: "GO生 — B Type", color: "#71717a", owned: false, front: "covers/go-live-b-front.jpg", back: "covers/go-live-b-back.jpg" },
-      { id: "go-live-c", album: "GO生", title: "GO生 — C Type", color: "#a1a1aa", owned: false, front: "covers/go-live-c-front.jpg", back: "covers/go-live-c-back.jpg" },
-      { id: "in-life-limited", album: "IN生", title: "IN生 — Limited", color: "#ea580c", owned: true, front: "covers/in-life-limited-front.jpg", back: "covers/in-life-limited-back.jpg" },
-      { id: "in-life-a", album: "IN生", title: "IN生 — A Type", color: "#c2410c", owned: false, front: "covers/in-life-a-front.jpg", back: "covers/in-life-a-back.jpg" },
-      { id: "in-life-b", album: "IN生", title: "IN生 — B Type", color: "#9a3412", owned: false, front: "covers/in-life-b-front.jpg", back: "covers/in-life-b-back.jpg" },
-      { id: "jp-all-in-lim-a", album: "ALL IN", title: "ALL IN — Limited A", color: "#b91c1c", owned: false, front: "covers/jp-all-in-limited-a-front.jpg", back: "covers/jp-all-in-limited-a-back.jpg" },
-      { id: "jp-all-in-lim-b", album: "ALL IN", title: "ALL IN — Limited B", color: "#991b1b", owned: false, front: "covers/jp-all-in-limited-b-front.jpg", back: "covers/jp-all-in-limited-b-back.jpg" },
-      { id: "jp-all-in-lim-c", album: "ALL IN", title: "ALL IN — Limited C", color: "#7f1d1d", owned: false, front: "covers/jp-all-in-limited-c-front.jpg", back: "covers/jp-all-in-limited-c-back.jpg" },
-      { id: "jp-all-in-reg", album: "ALL IN", title: "ALL IN — Regular", color: "#dc2626", owned: false, front: "covers/jp-all-in-regular-front.jpg", back: "covers/jp-all-in-regular-back.jpg" },
-      { id: "noeasy-limited", album: "NOEASY", title: "NOEASY — Limited", color: "#27272a", owned: false, front: "covers/noeasy-limited-front.jpg", back: "covers/noeasy-limited-back.jpg" },
-      { id: "noeasy-a", album: "NOEASY", title: "NOEASY — A Type", color: "#3f3f46", owned: true, front: "covers/noeasy-a-front.jpg", back: "covers/noeasy-a-back.jpg" },
-      { id: "noeasy-b", album: "NOEASY", title: "NOEASY — B Type", color: "#52525b", owned: false, front: "covers/noeasy-b-front.jpg", back: "covers/noeasy-b-back.jpg" },
-      { id: "jp-scars-lim-a", album: "SCARS", title: "SCARS — Limited A", color: "#52525b", owned: false, front: "covers/jp-scars-limited-a-front.jpg", back: "covers/jp-scars-limited-a-back.jpg" },
-      { id: "jp-scars-lim-b", album: "SCARS", title: "SCARS — Limited B", color: "#3f3f46", owned: false, front: "covers/jp-scars-limited-b-front.jpg", back: "covers/jp-scars-limited-b-back.jpg" },
-      { id: "jp-scars-lim-c", album: "SCARS", title: "SCARS — Limited C", color: "#27272a", owned: false, front: "covers/jp-scars-limited-c-front.jpg", back: "covers/jp-scars-limited-c-back.jpg" },
-      { id: "jp-scars-reg", album: "SCARS", title: "SCARS — Regular", color: "#71717a", owned: false, front: "covers/jp-scars-regular-front.jpg", back: "covers/jp-scars-regular-back.jpg" },
-      { id: "jp-scars-fc", album: "SCARS", title: "SCARS — Fan Club Limited", color: "#18181b", owned: false, front: "covers/jp-scars-fan-club-limited-front.jpg", back: "covers/jp-scars-fan-club-limited-back.jpg" },
-      { id: "christmas-evel-limited", album: "Christmas EveL", title: "Christmas EveL — Limited", color: "#15803d", owned: true, front: "covers/christmas-evel-limited-front.jpg", back: "covers/christmas-evel-limited-back.jpg" },
-      { id: "christmas-evel-standard", album: "Christmas EveL", title: "Christmas EveL — Standard", color: "#166534", owned: false, front: "covers/christmas-evel-standard-front.jpg", back: "covers/christmas-evel-standard-back.jpg" },
-      { id: "oddinary-lim-frankenstein", album: "ODDINARY", title: "ODDINARY — Lim. Frankenstein", color: "#166534", owned: false, front: "covers/oddinary-lim-frankenstein-front.jpg", back: "covers/oddinary-lim-frankenstein-back.jpg" },
-      { id: "oddinary-scanning", album: "ODDINARY", title: "ODDINARY — Scanning", color: "#4f46e5", owned: true, front: "covers/oddinary-scanning-front.jpg", back: "covers/oddinary-scanning-back.jpg" },
-      { id: "oddinary-mask-off", album: "ODDINARY", title: "ODDINARY — Mask Off", color: "#dc2626", owned: false, front: "covers/oddinary-mask-off-front.jpg", back: "covers/oddinary-mask-off-back.jpg" },
-      { id: "oddinary-jewel-case", album: "ODDINARY", title: "ODDINARY — Jewel Case", color: "#312e81", owned: false, front: "covers/oddinary-jewel-case-front.jpg", back: "covers/oddinary-jewel-case-back.jpg" },
-      { id: "jp-circus-lim-a", album: "CIRCUS", title: "CIRCUS — Limited A", color: "#ea580c", owned: false, front: "covers/jp-circus-limited-a-front.jpg", back: "covers/jp-circus-limited-a-back.jpg" },
-      { id: "jp-circus-lim-b", album: "CIRCUS", title: "CIRCUS — Limited B", color: "#c2410c", owned: false, front: "covers/jp-circus-limited-b-front.jpg", back: "covers/jp-circus-limited-b-back.jpg" },
-      { id: "jp-circus-reg", album: "CIRCUS", title: "CIRCUS — Regular", color: "#f97316", owned: false, front: "covers/jp-circus-regular-front.jpg", back: "covers/jp-circus-regular-back.jpg" },
-      { id: "jp-circus-fc", album: "CIRCUS", title: "CIRCUS — Fan Club Limited", color: "#9a3412", owned: false, front: "covers/jp-circus-fan-club-limited-front.jpg", back: "covers/jp-circus-fan-club-limited-back.jpg" },
-      { id: "maxident-lim-go", album: "MAXIDENT", title: "MAXIDENT — Lim. GO", color: "#be185d", owned: false, front: "covers/maxident-lim-go-front.jpg", back: "covers/maxident-lim-go-back.jpg" },
-      { id: "maxident-t-crush", album: "MAXIDENT", title: "MAXIDENT — T-Crush", color: "#ec4899", owned: true, front: "covers/maxident-t-crush-front.jpg", back: "covers/maxident-t-crush-back.jpg" },
-      { id: "maxident-heart", album: "MAXIDENT", title: "MAXIDENT — Heart", color: "#f472b6", owned: true, front: "covers/maxident-heart-front.jpg", back: "covers/maxident-heart-back.jpg" },
-      { id: "maxident-case", album: "MAXIDENT", title: "MAXIDENT — Case", color: "#a8a29e", owned: false, front: "covers/maxident-case-front.jpg", back: "covers/maxident-case-back.jpg" },
-      { id: "jp-the-sound-lim-a", album: "THE SOUND", title: "THE SOUND — Limited A", color: "#0f766e", owned: false, front: "covers/jp-the-sound-limited-a-front.jpg", back: "covers/jp-the-sound-limited-a-back.jpg" },
-      { id: "jp-the-sound-lim-b", album: "THE SOUND", title: "THE SOUND — Limited B", color: "#0d9488", owned: false, front: "covers/jp-the-sound-limited-b-front.jpg", back: "covers/jp-the-sound-limited-b-back.jpg" },
-      { id: "jp-the-sound-reg", album: "THE SOUND", title: "THE SOUND — Regular", color: "#14b8a6", owned: false, front: "covers/jp-the-sound-regular-front.jpg", back: "covers/jp-the-sound-regular-back.jpg" },
-      { id: "jp-the-sound-fc", album: "THE SOUND", title: "THE SOUND — Fan Club Limited", color: "#115e59", owned: false, front: "covers/jp-the-sound-fan-club-limited-front.jpg", back: "covers/jp-the-sound-fan-club-limited-back.jpg" },
-      { id: "5-star-limited", album: "5-STAR", title: "5-STAR — Limited", color: "#111827", owned: true, front: "covers/5-star-limited-front.jpg", back: "covers/5-star-limited-back.jpg" },
-      { id: "5-star-a", album: "5-STAR", title: "5-STAR — A Type", color: "#374151", owned: true, front: "covers/5-star-a-front.jpg", back: "covers/5-star-a-back.jpg" },
-      { id: "5-star-b", album: "5-STAR", title: "5-STAR — B Type", color: "#4b5563", owned: false, front: "covers/5-star-b-front.jpg", back: "covers/5-star-b-back.jpg" },
-      { id: "5-star-c", album: "5-STAR", title: "5-STAR — C Type", color: "#1f2937", owned: false, front: "covers/5-star-c-front.jpg", back: "covers/5-star-c-back.jpg" },
-      { id: "5-star-digipack", album: "5-STAR", title: "5-STAR — Digipack", color: "#6b7280", owned: true, front: "covers/5-star-digipack-front.jpg", back: "covers/5-star-digipack-back.jpg" },
-      { id: "jp-social-path-lim-a", album: "SOCIAL PATH", title: "SOCIAL PATH — Limited A", color: "#1d4ed8", owned: false, front: "covers/jp-social-path-limited-a-front.jpg", back: "covers/jp-social-path-limited-a-back.jpg" },
-      { id: "jp-social-path-lim-b", album: "SOCIAL PATH", title: "SOCIAL PATH — Limited B", color: "#2563eb", owned: false, front: "covers/jp-social-path-limited-b-front.jpg", back: "covers/jp-social-path-limited-b-back.jpg" },
-      { id: "jp-social-path-reg", album: "SOCIAL PATH", title: "SOCIAL PATH — Regular", color: "#3b82f6", owned: false, front: "covers/jp-social-path-regular-front.jpg", back: "covers/jp-social-path-regular-back.jpg" },
-      { id: "jp-social-path-fc", album: "SOCIAL PATH", title: "SOCIAL PATH — Fan Club Limited", color: "#1e40af", owned: false, front: "covers/jp-social-path-fan-club-limited-front.jpg", back: "covers/jp-social-path-fan-club-limited-back.jpg" },
-      { id: "rock-star-lim-star", album: "ROCK-STAR", title: "ROCK-STAR — Lim. Star", color: "#be185d", owned: true, front: "covers/rock-star-lim-star-front.jpg", back: "covers/rock-star-lim-star-back.jpg" },
-      { id: "rock-star-rock", album: "ROCK-STAR", title: "ROCK-STAR — Rock", color: "#db2777", owned: false, front: "covers/rock-star-rock-front.jpg", back: "covers/rock-star-rock-back.jpg" },
-      { id: "rock-star-roll", album: "ROCK-STAR", title: "ROCK-STAR — Roll", color: "#9d174d", owned: false, front: "covers/rock-star-roll-front.jpg", back: "covers/rock-star-roll-back.jpg" },
-      { id: "rock-star-headliner", album: "ROCK-STAR", title: "ROCK-STAR — Headliner", color: "#ec4899", owned: true, front: "covers/rock-star-headliner-front.jpg", back: "covers/rock-star-headliner-back.jpg" },
-      { id: "rock-star-postcard", album: "ROCK-STAR", title: "ROCK-STAR — Postcard", color: "#f472b6", owned: false, front: "covers/rock-star-postcard-front.jpg", back: "covers/rock-star-postcard-back.jpg" },
-      { id: "rock-star-nemo", album: "ROCK-STAR", title: "ROCK-STAR — Nemo", color: "#831843", owned: false, front: "covers/rock-star-nemo-front.jpg", back: "covers/rock-star-nemo-back.jpg" },
-      { id: "ate-lim-ate", album: "ATE", title: "ATE — Lim. ATE", color: "#1e293b", owned: false, front: "covers/ate-lim-ate-front.jpg", back: "covers/ate-lim-ate-back.jpg" },
-      { id: "ate-chk-chk", album: "ATE", title: "ATE — Chk Chk", color: "#334155", owned: true, front: "covers/ate-chk-chk-front.jpg", back: "covers/ate-chk-chk-back.jpg" },
-      { id: "ate-boom", album: "ATE", title: "ATE — Boom", color: "#475569", owned: true, front: "covers/ate-boom-front.jpg", back: "covers/ate-boom-back.jpg" },
-      { id: "ate-letter", album: "ATE", title: "ATE — Letter", color: "#64748b", owned: false, front: "covers/ate-letter-front.jpg", back: "covers/ate-letter-back.jpg" },
-      { id: "ate-accordion", album: "ATE", title: "ATE — Accordion", color: "#0f172a", owned: true, front: "covers/ate-accordion-front.jpg", back: "covers/ate-accordion-back.jpg" },
-      { id: "ate-nemo", album: "ATE", title: "ATE — Nemo", color: "#475569", owned: false, front: "covers/ate-nemo-front.jpg", back: "covers/ate-nemo-back.jpg" },
-      { id: "jp-giant-lim-a", album: "GIANT", title: "GIANT — Limited A", color: "#18181b", owned: false, front: "covers/jp-giant-limited-a-front.jpg", back: "covers/jp-giant-limited-a-back.jpg" },
-      { id: "jp-giant-lim-b", album: "GIANT", title: "GIANT — Limited B", color: "#3f3f46", owned: false, front: "covers/jp-giant-limited-b-front.jpg", back: "covers/jp-giant-limited-b-back.jpg" },
-      { id: "jp-giant-reg", album: "GIANT", title: "GIANT — Regular", color: "#52525b", owned: false, front: "covers/jp-giant-regular-front.jpg", back: "covers/jp-giant-regular-back.jpg" },
-      { id: "jp-giant-fc", album: "GIANT", title: "GIANT — Fan Club Limited", color: "#27272a", owned: false, front: "covers/jp-giant-fan-club-limited-front.jpg", back: "covers/jp-giant-fan-club-limited-back.jpg" },
-      { id: "hop-lim-skzhop", album: "HOP", title: "HOP — Lim. SKZHOP", color: "#0f766e", owned: true, front: "covers/hop-lim-skzhop-front.jpg", back: "covers/hop-lim-skzhop-back.jpg" },
-      { id: "hop-hiptape", album: "HOP", title: "HOP — HipTAPE", color: "#115e59", owned: false, front: "covers/hop-hiptape-front.jpg", back: "covers/hop-hiptape-back.jpg" },
-      { id: "hop-accordion", album: "HOP", title: "HOP — Accordion", color: "#0d9488", owned: true, front: "covers/hop-accordion-front.jpg", back: "covers/hop-accordion-back.jpg" },
-      { id: "hop-nemo", album: "HOP", title: "HOP — Nemo", color: "#134e4a", owned: false, front: "covers/hop-nemo-front.jpg", back: "covers/hop-nemo-back.jpg" },
-      { id: "jp-hollow-lim-a", album: "HOLLOW", title: "HOLLOW — Limited A", color: "#0284c7", owned: false, front: "covers/jp-hollow-limited-a-front.jpg", back: "covers/jp-hollow-limited-a-back.jpg" },
-      { id: "jp-hollow-lim-b", album: "HOLLOW", title: "HOLLOW — Limited B", color: "#0ea5e9", owned: false, front: "covers/jp-hollow-limited-b-front.jpg", back: "covers/jp-hollow-limited-b-back.jpg" },
-      { id: "jp-hollow-lim-c", album: "HOLLOW", title: "HOLLOW — Limited C", color: "#38bdf8", owned: false, front: "covers/jp-hollow-limited-c-front.jpg", back: "covers/jp-hollow-limited-c-back.jpg" },
-      { id: "jp-hollow-reg", album: "HOLLOW", title: "HOLLOW — Regular", color: "#0369a1", owned: false, front: "covers/jp-hollow-regular-front.jpg", back: "covers/jp-hollow-regular-back.jpg" },
-      { id: "jp-hollow-fc", album: "HOLLOW", title: "HOLLOW — Fan Club Limited", color: "#075985", owned: false, front: "covers/jp-hollow-fan-club-limited-front.jpg", back: "covers/jp-hollow-fan-club-limited-back.jpg" },
-      { id: "karma-lim-karma", album: "KARMA", title: "KARMA — Lim. KARMA", color: "#1d4ed8", owned: false, front: "covers/karma-lim-karma-front.jpg", back: "covers/karma-lim-karma-back.jpg" },
-      { id: "karma-ceremony", album: "KARMA", title: "KARMA — Ceremony", color: "#2563eb", owned: true, front: "covers/karma-ceremony-front.jpg", back: "covers/karma-ceremony-back.jpg" },
-      { id: "karma-hooray", album: "KARMA", title: "KARMA — Hooray", color: "#3b82f6", owned: true, front: "covers/karma-hooray-front.jpg", back: "covers/karma-hooray-back.jpg" },
-      { id: "karma-compact", album: "KARMA", title: "KARMA — Compact", color: "#1e40af", owned: false, front: "covers/karma-compact-front.jpg", back: "covers/karma-compact-back.jpg" },
-      { id: "karma-accordion", album: "KARMA", title: "KARMA — Accordion", color: "#60a5fa", owned: false, front: "covers/karma-accordion-front.jpg", back: "covers/karma-accordion-back.jpg" },
-      { id: "karma-skzoo", album: "KARMA", title: "KARMA — SKZOO", color: "#1e3a8a", owned: false, front: "covers/karma-skzoo-front.jpg", back: "covers/karma-skzoo-back.jpg" },
-      { id: "karma-vinyl-sapphire", album: "KARMA", title: "KARMA Vinyl — Sapphire Clear", color: "#0284c7", owned: true, front: "covers/karma-vinyl-sapphire-clear-front.jpg", back: "covers/karma-vinyl-sapphire-clear-back.jpg" },
-      { id: "karma-vinyl-crystal", album: "KARMA", title: "KARMA Vinyl — Crystal Clear", color: "#0ea5e9", owned: false, front: "covers/karma-vinyl-crystal-clear-front.jpg", back: "covers/karma-vinyl-crystal-clear-back.jpg" },
-      { id: "karma-vinyl-graphite", album: "KARMA", title: "KARMA Vinyl — Graphite", color: "#334155", owned: false, front: "covers/karma-vinyl-graphite-front.jpg", back: "covers/karma-vinyl-graphite-back.jpg" },
-      { id: "do-it-lim-do", album: "DO IT", title: "DO IT — Lim. DO", color: "#581c87", owned: true, front: "covers/do-it-lim-do-front.jpg", back: "covers/do-it-lim-do-back.jpg" },
-      { id: "do-it-it", album: "DO IT", title: "DO IT — IT", color: "#7e22ce", owned: true, front: "covers/do-it-it-front.jpg", back: "covers/do-it-it-back.jpg" },
-      { id: "do-it-plve", album: "DO IT", title: "DO IT — PLVE", color: "#6b21a8", owned: false, front: "covers/do-it-plve-front.jpg", back: "covers/do-it-plve-back.jpg" },
-      { id: "do-it-accordion", album: "DO IT", title: "DO IT — Accordion", color: "#a855f7", owned: false, front: "covers/do-it-accordion-front.jpg", back: "covers/do-it-accordion-back.jpg" },
-      { id: "do-it-speaker", album: "DO IT", title: "DO IT — Evil SKZOO Speaker", color: "#9333ea", owned: true, front: "covers/do-it-evil-skzoo-speaker-front.jpg", back: "covers/do-it-evil-skzoo-speaker-back.jpg" },
-      { id: "do-it-truck", album: "DO IT", title: "DO IT — Lim. Truck", color: "#4c1d95", owned: false, front: "covers/do-it-lim-truck-front.jpg", back: "covers/do-it-lim-truck-back.jpg" },
-      { id: "this-and-that-this", album: "THIS&THAT", title: "THIS&THAT — This", color: "#ea580c", owned: true, front: "covers/this-and-that-this-front.jpg", back: "covers/this-and-that-this-back.jpg" },
-      { id: "this-and-that-that", album: "THIS&THAT", title: "THIS&THAT — That", color: "#c2410c", owned: true, front: "covers/this-and-that-that-front.jpg", back: "covers/this-and-that-that-back.jpg" },
-      { id: "this-and-that-amp", album: "THIS&THAT", title: "THIS&THAT — &", color: "#f97316", owned: false, front: "covers/this-and-that-amp-front.jpg", back: "covers/this-and-that-amp-back.jpg" },
-      { id: "this-and-that-fans", album: "THIS&THAT", title: "THIS&THAT — Fans", color: "#9a3412", owned: true, front: "covers/this-and-that-fans-front.jpg", back: "covers/this-and-that-fans-back.jpg" },
-      { id: "this-and-that-cassette", album: "THIS&THAT", title: "THIS&THAT — Cassette", color: "#fb923c", owned: true, front: "covers/this-and-that-cassette-front.jpg", back: "covers/this-and-that-cassette-back.jpg" },
-      { id: "this-and-that-vinyl-solar", album: "THIS&THAT", title: "THIS&THAT Vinyl — Solar Eclipse", color: "#ea580c", owned: false, front: "covers/this-and-that-vinyl-solar-eclipse-front.jpg", back: "covers/this-and-that-vinyl-solar-eclipse-back.jpg" },
-      { id: "jp-suiatsu-lim-a", album: "SUIATSU", title: "SUIATSU — Limited A", color: "#0369a1", owned: false, front: "covers/jp-suiatsu-limited-a-front.jpg", back: "covers/jp-suiatsu-limited-a-back.jpg" },
-      { id: "jp-suiatsu-lim-b", album: "SUIATSU", title: "SUIATSU — Limited B", color: "#0284c7", owned: false, front: "covers/jp-suiatsu-limited-b-front.jpg", back: "covers/jp-suiatsu-limited-b-back.jpg" },
-      { id: "jp-suiatsu-reg", album: "SUIATSU", title: "SUIATSU — Regular", color: "#0ea5e9", owned: false, front: "covers/jp-suiatsu-regular-front.jpg", back: "covers/jp-suiatsu-regular-back.jpg" },
-      { id: "jp-suiatsu-lim-prod", album: "SUIATSU", title: "SUIATSU — Limited Production", color: "#1d4ed8", owned: false, front: "covers/jp-suiatsu-limited-production-front.jpg", back: "covers/jp-suiatsu-limited-production-back.jpg" },
-      { id: "jp-suiatsu-fc", album: "SUIATSU", title: "SUIATSU — Fan Club Limited", color: "#1e3a8a", owned: false, front: "covers/jp-suiatsu-fan-club-limited-front.jpg", back: "covers/jp-suiatsu-fan-club-limited-back.jpg" }
+      { id: "mixtape", album: "Mixtape", title: "Mixtape", color: "#3f3f46", owned: true, front: "mixtape-front.jpg" },
+      { id: "i-am-not-iam", album: "I am NOT", title: "I am NOT — I AM", color: "#0f172a", owned: true, front: "i-am-not-iam-front.jpg" },
+      { id: "i-am-not-not", album: "I am NOT", title: "I am NOT — NOT", color: "#1e293b", owned: true, front: "i-am-not-not-front.jpg" },
+      { id: "i-am-who-iam", album: "I am WHO", title: "I am WHO — I AM", color: "#84cc16", owned: false, front: "i-am-who-iam-front.jpg" },
+      { id: "i-am-who-who", album: "I am WHO", title: "I am WHO — WHO", color: "#ca8a04", owned: true, front: "i-am-who-who-front.jpg" },
+      { id: "i-am-you-iam", album: "I am YOU", title: "I am YOU — I AM", color: "#0284c7", owned: false, front: "i-am-you-iam-front.jpg" },
+      { id: "i-am-you-you", album: "I am YOU", title: "I am YOU — YOU", color: "#1d4ed8", owned: true, front: "i-am-you-you-front.jpg" },
+      { id: "miroh-limited", album: "MIROH", title: "MIROH — Limited", color: "#dc2626", owned: true, front: "miroh-limited-front.jpg" },
+      { id: "miroh-cle1", album: "MIROH", title: "MIROH — Clé 1", color: "#b91c1c", owned: true, front: "miroh-cle1-front.jpg" },
+      { id: "miroh", album: "MIROH", title: "MIROH — Standard", color: "#991b1b", owned: true, front: "miroh-front.jpg" },
+      { id: "yellow-wood-limited", album: "YELLOW WOOD", title: "YELLOW WOOD — Limited", color: "#eab308", owned: false, front: "yellow-wood-limited-front.jpg" },
+      { id: "yellow-wood-cle2", album: "YELLOW WOOD", title: "YELLOW WOOD — Clé 2", color: "#ca8a04", owned: false, front: "yellow-wood-cle2-front.jpg" },
+      { id: "yellow-wood", album: "YELLOW WOOD", title: "YELLOW WOOD — Standard", color: "#a16207", owned: true, front: "yellow-wood-front.jpg" },
+      { id: "jp-skz2020-lim", album: "SKZ2020", title: "SKZ2020 — Limited", color: "#1e3a8a", owned: false, front: "jp-skz2020-limited-front.jpg" },
+      { id: "jp-skz2020-pressing", album: "SKZ2020", title: "SKZ2020 — Limited Pressing", color: "#1d4ed8", owned: false, front: "jp-skz2020-limited-pressing-front.jpg" },
+      { id: "jp-skz2020-reg", album: "SKZ2020", title: "SKZ2020 — Regular", color: "#2563eb", owned: false, front: "jp-skz2020-regular-front.jpg" },
+      { id: "jp-skz2020-cassette", album: "SKZ2020", title: "SKZ2020 — Cassette Tape", color: "#f59e0b", owned: false, front: "jp-skz2020-cassette-tape-front.jpg" },
+      { id: "levanter-limited", album: "LEVANTER", title: "LEVANTER — Limited", color: "#2563eb", owned: true, front: "levanter-limited-front.jpg" },
+      { id: "levanter-cle", album: "LEVANTER", title: "LEVANTER — Clé", color: "#1d4ed8", owned: false, front: "levanter-cle-front.jpg" },
+      { id: "levanter", album: "LEVANTER", title: "LEVANTER — Standard", color: "#3b82f6", owned: true, front: "levanter-front.jpg" },
+      { id: "jp-top-lim-a", album: "TOP", title: "TOP — Limited A", color: "#0f172a", owned: false, front: "jp-top-limited-a-front.jpg" },
+      { id: "jp-top-lim-b", album: "TOP", title: "TOP — Limited B", color: "#1e293b", owned: false, front: "jp-top-limited-b-front.jpg" },
+      { id: "jp-top-pressing", album: "TOP", title: "TOP — Limited Pressing", color: "#334155", owned: false, front: "jp-top-limited-pressing-front.jpg" },
+      { id: "jp-top-reg", album: "TOP", title: "TOP — Regular", color: "#475569", owned: false, front: "jp-top-regular-front.jpg" },
+      { id: "jp-top-cassette", album: "TOP", title: "TOP — Cassette Tape", color: "#64748b", owned: false, front: "jp-top-cassette-tape-front.jpg" },
+      { id: "go-live-limited", album: "GO生", title: "GO生 — Limited", color: "#18181b", owned: false, front: "go-live-limited-front.jpg" },
+      { id: "go-live-a", album: "GO生", title: "GO生 — A Type", color: "#52525b", owned: true, front: "go-live-a-front.jpg" },
+      { id: "go-live-b", album: "GO生", title: "GO生 — B Type", color: "#71717a", owned: false, front: "go-live-b-front.jpg" },
+      { id: "go-live-c", album: "GO生", title: "GO生 — C Type", color: "#a1a1aa", owned: false, front: "go-live-c-front.jpg" },
+      { id: "in-life-limited", album: "IN生", title: "IN生 — Limited", color: "#ea580c", owned: true, front: "in-life-limited-front.jpg" },
+      { id: "in-life-a", album: "IN生", title: "IN生 — A Type", color: "#c2410c", owned: false, front: "in-life-a-front.jpg" },
+      { id: "in-life-b", album: "IN生", title: "IN生 — B Type", color: "#9a3412", owned: false, front: "in-life-b-front.jpg" },
+      { id: "jp-all-in-lim-a", album: "ALL IN", title: "ALL IN — Limited A", color: "#b91c1c", owned: false, front: "jp-all-in-limited-a-front.jpg" },
+      { id: "jp-all-in-lim-b", album: "ALL IN", title: "ALL IN — Limited B", color: "#991b1b", owned: false, front: "jp-all-in-limited-b-front.jpg" },
+      { id: "jp-all-in-lim-c", album: "ALL IN", title: "ALL IN — Limited C", color: "#7f1d1d", owned: false, front: "jp-all-in-limited-c-front.jpg" },
+      { id: "jp-all-in-reg", album: "ALL IN", title: "ALL IN — Regular", color: "#dc2626", owned: false, front: "jp-all-in-regular-front.jpg" },
+      { id: "noeasy-limited", album: "NOEASY", title: "NOEASY — Limited", color: "#27272a", owned: false, front: "noeasy-limited-front.jpg" },
+      { id: "noeasy-a", album: "NOEASY", title: "NOEASY — A Type", color: "#3f3f46", owned: true, front: "noeasy-a-front.jpg" },
+      { id: "noeasy-b", album: "NOEASY", title: "NOEASY — B Type", color: "#52525b", owned: false, front: "noeasy-b-front.jpg" },
+      { id: "jp-scars-lim-a", album: "SCARS", title: "SCARS — Limited A", color: "#52525b", owned: false, front: "jp-scars-limited-a-front.jpg" },
+      { id: "jp-scars-lim-b", album: "SCARS", title: "SCARS — Limited B", color: "#3f3f46", owned: false, front: "jp-scars-limited-b-front.jpg" },
+      { id: "jp-scars-lim-c", album: "SCARS", title: "SCARS — Limited C", color: "#27272a", owned: false, front: "jp-scars-limited-c-front.jpg" },
+      { id: "jp-scars-reg", album: "SCARS", title: "SCARS — Regular", color: "#71717a", owned: false, front: "jp-scars-regular-front.jpg" },
+      { id: "jp-scars-fc", album: "SCARS", title: "SCARS — Fan Club Limited", color: "#18181b", owned: false, front: "jp-scars-fan-club-limited-front.jpg" },
+      { id: "christmas-evel-limited", album: "Christmas EveL", title: "Christmas EveL — Limited", color: "#15803d", owned: true, front: "christmas-evel-limited-front.jpg" },
+      { id: "christmas-evel-standard", album: "Christmas EveL", title: "Christmas EveL — Standard", color: "#166534", owned: false, front: "christmas-evel-standard-front.jpg" },
+      { id: "oddinary-lim-frankenstein", album: "ODDINARY", title: "ODDINARY — Lim. Frankenstein", color: "#166534", owned: false, front: "oddinary-lim-frankenstein-front.jpg" },
+      { id: "oddinary-scanning", album: "ODDINARY", title: "ODDINARY — Scanning", color: "#4f46e5", owned: true, front: "oddinary-scanning-front.jpg" },
+      { id: "oddinary-mask-off", album: "ODDINARY", title: "ODDINARY — Mask Off", color: "#dc2626", owned: false, front: "oddinary-mask-off-front.jpg" },
+      { id: "oddinary-jewel-case", album: "ODDINARY", title: "ODDINARY — Jewel Case", color: "#312e81", owned: false, front: "oddinary-jewel-case-front.jpg" },
+      { id: "jp-circus-lim-a", album: "CIRCUS", title: "CIRCUS — Limited A", color: "#ea580c", owned: false, front: "jp-circus-limited-a-front.jpg" },
+      { id: "jp-circus-lim-b", album: "CIRCUS", title: "CIRCUS — Limited B", color: "#c2410c", owned: false, front: "jp-circus-limited-b-front.jpg" },
+      { id: "jp-circus-reg", album: "CIRCUS", title: "CIRCUS — Regular", color: "#f97316", owned: false, front: "jp-circus-regular-front.jpg" },
+      { id: "jp-circus-fc", album: "CIRCUS", title: "CIRCUS — Fan Club Limited", color: "#9a3412", owned: false, front: "jp-circus-fan-club-limited-front.jpg" },
+      { id: "maxident-lim-go", album: "MAXIDENT", title: "MAXIDENT — Lim. GO", color: "#be185d", owned: false, front: "maxident-lim-go-front.jpg" },
+      { id: "maxident-t-crush", album: "MAXIDENT", title: "MAXIDENT — T-Crush", color: "#ec4899", owned: true, front: "maxident-t-crush-front.jpg" },
+      { id: "maxident-heart", album: "MAXIDENT", title: "MAXIDENT — Heart", color: "#f472b6", owned: true, front: "maxident-heart-front.jpg" },
+      { id: "maxident-case", album: "MAXIDENT", title: "MAXIDENT — Case", color: "#a8a29e", owned: false, front: "maxident-case-front.jpg" },
+      { id: "jp-the-sound-lim-a", album: "THE SOUND", title: "THE SOUND — Limited A", color: "#0f766e", owned: false, front: "jp-the-sound-limited-a-front.jpg" },
+      { id: "jp-the-sound-lim-b", album: "THE SOUND", title: "THE SOUND — Limited B", color: "#0d9488", owned: false, front: "jp-the-sound-limited-b-front.jpg" },
+      { id: "jp-the-sound-reg", album: "THE SOUND", title: "THE SOUND — Regular", color: "#14b8a6", owned: false, front: "jp-the-sound-regular-front.jpg" },
+      { id: "jp-the-sound-fc", album: "THE SOUND", title: "THE SOUND — Fan Club Limited", color: "#115e59", owned: false, front: "jp-the-sound-fan-club-limited-front.jpg" },
+      { id: "5-star-limited", album: "5-STAR", title: "5-STAR — Limited", color: "#111827", owned: true, front: "5-star-limited-front.jpg" },
+      { id: "5-star-a", album: "5-STAR", title: "5-STAR — A Type", color: "#374151", owned: true, front: "5-star-a-front.jpg" },
+      { id: "5-star-b", album: "5-STAR", title: "5-STAR — B Type", color: "#4b5563", owned: false, front: "5-star-b-front.jpg" },
+      { id: "5-star-c", album: "5-STAR", title: "5-STAR — C Type", color: "#1f2937", owned: false, front: "5-star-c-front.jpg" },
+      { id: "5-star-digipack", album: "5-STAR", title: "5-STAR — Digipack", color: "#6b7280", owned: true, front: "5-star-digipack-front.jpg" },
+      { id: "jp-social-path-lim-a", album: "SOCIAL PATH", title: "SOCIAL PATH — Limited A", color: "#1d4ed8", owned: false, front: "jp-social-path-limited-a-front.jpg" },
+      { id: "jp-social-path-lim-b", album: "SOCIAL PATH", title: "SOCIAL PATH — Limited B", color: "#2563eb", owned: false, front: "jp-social-path-limited-b-front.jpg" },
+      { id: "jp-social-path-reg", album: "SOCIAL PATH", title: "SOCIAL PATH — Regular", color: "#3b82f6", owned: false, front: "jp-social-path-regular-front.jpg" },
+      { id: "jp-social-path-fc", album: "SOCIAL PATH", title: "SOCIAL PATH — Fan Club Limited", color: "#1e40af", owned: false, front: "jp-social-path-fan-club-limited-front.jpg" },
+      { id: "rock-star-lim-star", album: "ROCK-STAR", title: "ROCK-STAR — Lim. Star", color: "#be185d", owned: true, front: "rock-star-lim-star-front.jpg" },
+      { id: "rock-star-rock", album: "ROCK-STAR", title: "ROCK-STAR — Rock", color: "#db2777", owned: false, front: "rock-star-rock-front.jpg" },
+      { id: "rock-star-roll", album: "ROCK-STAR", title: "ROCK-STAR — Roll", color: "#9d174d", owned: false, front: "rock-star-roll-front.jpg" },
+      { id: "rock-star-headliner", album: "ROCK-STAR", title: "ROCK-STAR — Headliner", color: "#ec4899", owned: true, front: "rock-star-headliner-front.jpg" },
+      { id: "rock-star-postcard", album: "ROCK-STAR", title: "ROCK-STAR — Postcard", color: "#f472b6", owned: false, front: "rock-star-postcard-front.jpg" },
+      { id: "rock-star-nemo", album: "ROCK-STAR", title: "ROCK-STAR — Nemo", color: "#831843", owned: false, front: "rock-star-nemo-front.jpg" },
+      { id: "ate-lim-ate", album: "ATE", title: "ATE — Lim. ATE", color: "#1e293b", owned: false, front: "ate-lim-ate-front.jpg" },
+      { id: "ate-chk-chk", album: "ATE", title: "ATE — Chk Chk", color: "#334155", owned: true, front: "ate-chk-chk-front.jpg" },
+      { id: "ate-boom", album: "ATE", title: "ATE — Boom", color: "#475569", owned: true, front: "ate-boom-front.jpg" },
+      { id: "ate-letter", album: "ATE", title: "ATE — Letter", color: "#64748b", owned: false, front: "ate-letter-front.jpg" },
+      { id: "ate-accordion", album: "ATE", title: "ATE — Accordion", color: "#0f172a", owned: true, front: "ate-accordion-front.jpg" },
+      { id: "ate-nemo", album: "ATE", title: "ATE — Nemo", color: "#475569", owned: false, front: "ate-nemo-front.jpg" },
+      { id: "jp-giant-lim-a", album: "GIANT", title: "GIANT — Limited A", color: "#18181b", owned: false, front: "jp-giant-limited-a-front.jpg" },
+      { id: "jp-giant-lim-b", album: "GIANT", title: "GIANT — Limited B", color: "#3f3f46", owned: false, front: "jp-giant-limited-b-front.jpg" },
+      { id: "jp-giant-reg", album: "GIANT", title: "GIANT — Regular", color: "#52525b", owned: false, front: "jp-giant-regular-front.jpg" },
+      { id: "jp-giant-fc", album: "GIANT", title: "GIANT — Fan Club Limited", color: "#27272a", owned: false, front: "jp-giant-fan-club-limited-front.jpg" },
+      { id: "hop-lim-skzhop", album: "HOP", title: "HOP — Lim. SKZHOP", color: "#0f766e", owned: true, front: "hop-lim-skzhop-front.jpg" },
+      { id: "hop-hiptape", album: "HOP", title: "HOP — HipTAPE", color: "#115e59", owned: false, front: "hop-hiptape-front.jpg" },
+      { id: "hop-accordion", album: "HOP", title: "HOP — Accordion", color: "#0d9488", owned: true, front: "hop-accordion-front.jpg" },
+      { id: "hop-nemo", album: "HOP", title: "HOP — Nemo", color: "#134e4a", owned: false, front: "hop-nemo-front.jpg" },
+      { id: "jp-hollow-lim-a", album: "HOLLOW", title: "HOLLOW — Limited A", color: "#0284c7", owned: false, front: "jp-hollow-limited-a-front.jpg" },
+      { id: "jp-hollow-lim-b", album: "HOLLOW", title: "HOLLOW — Limited B", color: "#0ea5e9", owned: false, front: "jp-hollow-limited-b-front.jpg" },
+      { id: "jp-hollow-lim-c", album: "HOLLOW", title: "HOLLOW — Limited C", color: "#38bdf8", owned: false, front: "jp-hollow-limited-c-front.jpg" },
+      { id: "jp-hollow-reg", album: "HOLLOW", title: "HOLLOW — Regular", color: "#0369a1", owned: false, front: "jp-hollow-regular-front.jpg" },
+      { id: "jp-hollow-fc", album: "HOLLOW", title: "HOLLOW — Fan Club Limited", color: "#075985", owned: false, front: "jp-hollow-fan-club-limited-front.jpg" },
+      { id: "karma-lim-karma", album: "KARMA", title: "KARMA — Lim. KARMA", color: "#1d4ed8", owned: false, front: "karma-lim-karma-front.jpg" },
+      { id: "karma-ceremony", album: "KARMA", title: "KARMA — Ceremony", color: "#2563eb", owned: true, front: "karma-ceremony-front.jpg" },
+      { id: "karma-hooray", album: "KARMA", title: "KARMA — Hooray", color: "#3b82f6", owned: true, front: "karma-hooray-front.jpg" },
+      { id: "karma-compact", album: "KARMA", title: "KARMA — Compact", color: "#1e40af", owned: false, front: "karma-compact-front.jpg" },
+      { id: "karma-accordion", album: "KARMA", title: "KARMA — Accordion", color: "#60a5fa", owned: false, front: "karma-accordion-front.jpg" },
+      { id: "karma-skzoo", album: "KARMA", title: "KARMA — SKZOO", color: "#1e3a8a", owned: false, front: "karma-skzoo-front.jpg" },
+      { id: "karma-vinyl-sapphire", album: "KARMA", title: "KARMA Vinyl — Sapphire Clear", color: "#0284c7", owned: true, front: "karma-vinyl-sapphire-clear-front.jpg" },
+      { id: "karma-vinyl-crystal", album: "KARMA", title: "KARMA Vinyl — Crystal Clear", color: "#0ea5e9", owned: false, front: "karma-vinyl-crystal-clear-front.jpg" },
+      { id: "karma-vinyl-graphite", album: "KARMA", title: "KARMA Vinyl — Graphite", color: "#334155", owned: false, front: "karma-vinyl-graphite-front.jpg" },
+      { id: "do-it-lim-do", album: "DO IT", title: "DO IT — Lim. DO", color: "#581c87", owned: true, front: "do-it-lim-do-front.jpg" },
+      { id: "do-it-it", album: "DO IT", title: "DO IT — IT", color: "#7e22ce", owned: true, front: "do-it-it-front.jpg" },
+      { id: "do-it-plve", album: "DO IT", title: "DO IT — PLVE", color: "#6b21a8", owned: false, front: "do-it-plve-front.jpg" },
+      { id: "do-it-accordion", album: "DO IT", title: "DO IT — Accordion", color: "#a855f7", owned: false, front: "do-it-accordion-front.jpg" },
+      { id: "do-it-speaker", album: "DO IT", title: "DO IT — Evil SKZOO Speaker", color: "#9333ea", owned: true, front: "do-it-evil-skzoo-speaker-front.jpg" },
+      { id: "do-it-truck", album: "DO IT", title: "DO IT — Lim. Truck", color: "#4c1d95", owned: false, front: "do-it-lim-truck-front.jpg" },
+      { id: "this-and-that-this", album: "THIS&THAT", title: "THIS&THAT — This", color: "#ea580c", owned: true, front: "this-and-that-this-front.jpg" },
+      { id: "this-and-that-that", album: "THIS&THAT", title: "THIS&THAT — That", color: "#c2410c", owned: true, front: "this-and-that-that-front.jpg" },
+      { id: "this-and-that-amp", album: "THIS&THAT", title: "THIS&THAT — &", color: "#f97316", owned: false, front: "this-and-that-amp-front.jpg" },
+      { id: "this-and-that-fans", album: "THIS&THAT", title: "THIS&THAT — Fans", color: "#9a3412", owned: true, front: "this-and-that-fans-front.jpg" },
+      { id: "this-and-that-cassette", album: "THIS&THAT", title: "THIS&THAT — Cassette", color: "#fb923c", owned: true, front: "this-and-that-cassette-front.jpg" },
+      { id: "this-and-that-vinyl-solar", album: "THIS&THAT", title: "THIS&THAT Vinyl — Solar Eclipse", color: "#ea580c", owned: false, front: "this-and-that-vinyl-solar-eclipse-front.jpg" },
+      { id: "jp-suiatsu-lim-a", album: "SUIATSU", title: "SUIATSU — Limited A", color: "#0369a1", owned: false, front: "jp-suiatsu-limited-a-front.jpg" },
+      { id: "jp-suiatsu-lim-b", album: "SUIATSU", title: "SUIATSU — Limited B", color: "#0284c7", owned: false, front: "jp-suiatsu-limited-b-front.jpg" },
+      { id: "jp-suiatsu-reg", album: "SUIATSU", title: "SUIATSU — Regular", color: "#0ea5e9", owned: false, front: "jp-suiatsu-regular-front.jpg" },
+      { id: "jp-suiatsu-lim-prod", album: "SUIATSU", title: "SUIATSU — Limited Production", color: "#1d4ed8", owned: false, front: "jp-suiatsu-limited-production-front.jpg" },
+      { id: "jp-suiatsu-fc", album: "SUIATSU", title: "SUIATSU — Fan Club Limited", color: "#1e3a8a", owned: false, front: "jp-suiatsu-fan-club-limited-front.jpg" }
     ];
 
     const STORAGE_KEY = "skz_shelf_owned_v15";
@@ -403,7 +383,7 @@
 
     const bookcase = document.getElementById("bookcase");
     const modal = document.getElementById("modal");
-    const flipCard = document.getElementById("flipCard");
+    const coverPreview = document.getElementById("coverPreview");
 
     const bgCandidates = ["fond.jpg", "téléchargement (1).jpg", "fond.png"];
     (function tryBg(i) {
@@ -510,27 +490,17 @@
       currentIndex = idx;
       const album = currentStack[currentIndex];
 
-      flipCard.classList.remove("flipped");
-      flipCard.style.setProperty("--accent", album.color);
-      flipCard.classList.toggle("missing", !album.owned);
+      coverPreview.style.setProperty("--accent", album.color);
+      coverPreview.classList.toggle("missing", !album.owned);
 
       document.getElementById("modalTitle").textContent = album.title;
       document.getElementById("modalStatus").textContent = album.owned ? "Possédé ✓" : "Pas encore coché";
       document.getElementById("verLabel").textContent = `${album.album} — ${currentIndex + 1} / ${currentStack.length}`;
       document.getElementById("toggleOwned").textContent = album.owned ? "Retirer de possédés" : "Cocher possédé";
 
-      applyImageIfExists(document.getElementById("faceFront"), album.front, album.title);
-      applyImageIfExists(document.getElementById("faceBack"), album.back, "DOS");
-
+      applyImageIfExists(coverPreview, album.front, album.title);
       modal.classList.add("open");
     }
-
-    function flipAlbum() {
-      flipCard.classList.toggle("flipped");
-    }
-
-    flipCard.addEventListener("click", flipAlbum);
-    document.getElementById("flipBtn").onclick = flipAlbum;
 
     document.getElementById("prevVer").onclick = () => {
       if (!currentStack.length) return;
@@ -546,9 +516,7 @@
       if (!album) return;
       album.owned = !album.owned;
       saveOwned();
-      const wasFlipped = flipCard.classList.contains("flipped");
       openStack(currentStack, currentIndex);
-      if (wasFlipped) flipCard.classList.add("flipped");
       renderShelf();
     };
     document.getElementById("closeModal").onclick = () => modal.classList.remove("open");
