@@ -167,27 +167,39 @@
       height: 230px; display: flex; align-items: center; justify-content: center;
       perspective: 950px; margin: 12px 0;
     }
-    .box3d {
-      position: relative; width: 156px; height: 156px;
-      transform-style: preserve-3d; cursor: grab;
+    .flip-card {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
     }
-    .box3d:active { cursor: grabbing; }
-    .face {
-      position: absolute; inset: 0; border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      padding: 10px; font-weight: 800; color: #fff;
+    .flip-card.flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
       backface-visibility: hidden;
-      background-size: cover; background-position: center;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.28);
-      text-shadow: 0 1px 4px rgba(0,0,0,0.75);
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      font-weight: 800;
+      color: #fff;
+      background-color: var(--accent);
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.22), inset 0 0 0 1px rgba(255,255,255,0.35);
+      text-shadow: 0 1px 5px rgba(0,0,0,0.8);
     }
-    .face.front  { background-color: var(--accent); transform: translateZ(26px); }
-    .face.back   { background-color: color-mix(in srgb, var(--accent) 72%, #000); transform: rotateY(180deg) translateZ(26px); }
-    .face.right  { width: 52px; left: 52px; background-color: color-mix(in srgb, var(--accent) 82%, #000); transform: rotateY(90deg) translateZ(78px); }
-    .face.left   { width: 52px; left: 52px; background-color: color-mix(in srgb, var(--accent) 86%, #fff); transform: rotateY(-90deg) translateZ(78px); }
-    .face.top    { height: 52px; top: 52px; background-color: color-mix(in srgb, var(--accent) 90%, #fff); transform: rotateX(90deg) translateZ(78px); }
-    .face.bottom { height: 52px; top: 52px; background-color: color-mix(in srgb, var(--accent) 60%, #000); transform: rotateX(-90deg) translateZ(78px); }
-    .box3d.missing .face { filter: grayscale(1) opacity(0.55); }
+    .card-face.back {
+      transform: rotateY(180deg);
+    }
+    .flip-card.missing .card-face { filter: grayscale(1) opacity(0.55); }
 
     .version-bar {
       display: flex; align-items: center; justify-content: center;
@@ -233,19 +245,15 @@
       </div>
 
       <div class="stage">
-        <div class="box3d" id="box3d">
-          <div class="face front" id="faceFront"></div>
-          <div class="face back" id="faceBack">DOS</div>
-          <div class="face right" id="faceSpine"></div>
-          <div class="face left"></div>
-          <div class="face top">HAUT</div>
-          <div class="face bottom">BAS</div>
+        <div class="flip-card" id="flipCard" title="Clique pour retourner">
+          <div class="card-face front" id="faceFront"></div>
+          <div class="card-face back" id="faceBack">DOS</div>
         </div>
       </div>
 
       <div class="actions">
+        <button id="flipBtn" type="button">Retourner</button>
         <button id="toggleOwned" class="primary" type="button">Cocher possédé</button>
-        <button id="resetAngle" type="button">Recentrer</button>
         <button id="closeModal" type="button">Fermer</button>
       </div>
     </div>
@@ -392,11 +400,10 @@
 
     let filter = "all";
     let currentStack = [], currentIndex = 0;
-    let rotX = 0, rotY = 0, dragging = false, startX = 0, startY = 0;
 
     const bookcase = document.getElementById("bookcase");
     const modal = document.getElementById("modal");
-    const box3d = document.getElementById("box3d");
+    const flipCard = document.getElementById("flipCard");
 
     const bgCandidates = ["fond.jpg", "téléchargement (1).jpg", "fond.png"];
     (function tryBg(i) {
@@ -498,18 +505,14 @@
       }
     }
 
-    function applyTransform() {
-      box3d.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-    }
-
     function openStack(stackItems, idx = 0) {
       currentStack = stackItems;
       currentIndex = idx;
       const album = currentStack[currentIndex];
 
-      rotX = 0; rotY = 0;
-      box3d.style.setProperty("--accent", album.color);
-      box3d.classList.toggle("missing", !album.owned);
+      flipCard.classList.remove("flipped");
+      flipCard.style.setProperty("--accent", album.color);
+      flipCard.classList.toggle("missing", !album.owned);
 
       document.getElementById("modalTitle").textContent = album.title;
       document.getElementById("modalStatus").textContent = album.owned ? "Possédé ✓" : "Pas encore coché";
@@ -518,11 +521,16 @@
 
       applyImageIfExists(document.getElementById("faceFront"), album.front, album.title);
       applyImageIfExists(document.getElementById("faceBack"), album.back, "DOS");
-      document.getElementById("faceSpine").textContent = album.album;
 
-      applyTransform();
       modal.classList.add("open");
     }
+
+    function flipAlbum() {
+      flipCard.classList.toggle("flipped");
+    }
+
+    flipCard.addEventListener("click", flipAlbum);
+    document.getElementById("flipBtn").onclick = flipAlbum;
 
     document.getElementById("prevVer").onclick = () => {
       if (!currentStack.length) return;
@@ -533,25 +541,16 @@
       openStack(currentStack, (currentIndex + 1) % currentStack.length);
     };
 
-    box3d.addEventListener("pointerdown", e => { dragging = true; startX = e.clientX; startY = e.clientY; box3d.setPointerCapture(e.pointerId); });
-    box3d.addEventListener("pointermove", e => {
-      if (!dragging) return;
-      rotY += (e.clientX - startX) * 0.65;
-      rotX -= (e.clientY - startY) * 0.65;
-      startX = e.clientX; startY = e.clientY;
-      applyTransform();
-    });
-    box3d.addEventListener("pointerup", () => { dragging = false; });
-
     document.getElementById("toggleOwned").onclick = () => {
       const album = currentStack[currentIndex];
       if (!album) return;
       album.owned = !album.owned;
       saveOwned();
+      const wasFlipped = flipCard.classList.contains("flipped");
       openStack(currentStack, currentIndex);
+      if (wasFlipped) flipCard.classList.add("flipped");
       renderShelf();
     };
-    document.getElementById("resetAngle").onclick = () => { rotX = 0; rotY = 0; applyTransform(); };
     document.getElementById("closeModal").onclick = () => modal.classList.remove("open");
     modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
 
