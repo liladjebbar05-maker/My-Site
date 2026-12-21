@@ -40,6 +40,17 @@
       box-shadow: 0 6px 20px rgba(0,0,0,0.08);
     }
     .controls-left { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .home-link {
+      text-decoration: none;
+      padding: 7px 12px;
+      border: 1px solid #d4d4d8;
+      border-radius: 999px;
+      background: #fff;
+      color: #18181b;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .home-link:hover { background: #f4f4f5; }
     .brand { font-size: 15px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; margin-right: 4px; }
     .filters { display: flex; gap: 6px; flex-wrap: wrap; }
     .filters button {
@@ -197,6 +208,7 @@
 <body>
   <div class="topbar">
     <div class="controls-left">
+      <a class="home-link" href="./index.html">Accueil</a>
       <span class="brand">Stray Kids</span>
       <div class="filters">
         <button data-filter="all" class="active">Tous</button>
